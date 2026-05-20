@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+:root {
+  --bg-dark: #0a0806;
+  --bg-darker: #050403;
+  --gold-primary: #e6b353;
+  --gold-light: #fce2a6;
+  --gold-dark: #b38531;
+  --gold-metallic: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+  
+  --text-light: #ffffff;
+  --text-gold: var(--gold-primary);
+  --text-dark: #1a1510;
+  
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Montserrat', sans-serif;
+  --font-display: 'Cinzel', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  cursor: none; /* Custom cursor */
+}
+
+/* Disable custom cursor on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--gold-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.custom-cursor.hover {
+  width: 60px;
+  height: 60px;
+  background: rgba(230, 179, 83, 0.2);
+  border: 1px solid var(--gold-primary);
+  mix-blend-mode: normal;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.huge-title {
+  font-size: clamp(4rem, 15vw, 15rem);
+  text-transform: uppercase;
+  background: var(--gold-metallic);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 0.9;
+  text-align: center;
+  mix-blend-mode: screen;
+}
+
+/* Utilities */
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 4vw;
+}
+
+.section {
+  padding: 10vw 0;
+  position: relative;
+}
+
+.bg-gold {
+  background: var(--gold-metallic);
+  color: var(--text-dark);
+}
+
+.text-gold {
+  color: var(--gold-primary);
+}
+
+/* Animations */
+.marquee-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background: var(--gold-primary);
+  color: var(--bg-dark);
+  padding: 2vh 0;
+}
+
+.marquee-content {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+  font-family: var(--font-display);
+  font-size: 3vw;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Creative Cards */
+.creative-card {
+  position: relative;
+  padding: 4vw;
+  border: 1px solid rgba(230, 179, 83, 0.2);
+  background: rgba(10, 8, 6, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.creative-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--gold-metallic);
+  z-index: -1;
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.creative-card:hover {
+  color: var(--bg-dark);
+  border-color: transparent;
+  transform: scale(1.02);
+}
+
+.creative-card:hover::before {
+  transform: translateY(0);
+}
+
+.creative-card:hover h3, 
+.creative-card:hover p, 
+.creative-card:hover span {
+  color: var(--bg-dark) !important;
+}
+
+/* Interactive Pricing */
+.pricing-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 2vw 0;
+  border-bottom: 1px solid rgba(230, 179, 83, 0.2);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.pricing-row::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--gold-primary);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pricing-row:hover::after {
+  width: 100%;
+}
+
+.pricing-row:hover {
+  padding: 2vw 1vw;
+  background: rgba(230, 179, 83, 0.03);
+}
+
+.pricing-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  color: var(--text-light);
+  transition: color 0.4s ease;
+}
+
+.pricing-row:hover .pricing-name {
+  color: var(--gold-primary);
+}
+
+.pricing-price {
+  font-family: var(--font-sans);
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  color: var(--gold-light);
+  font-weight: 300;
+}
+
+/* Button */
+.gold-btn {
+  display: inline-block;
+  padding: 1.5rem 4rem;
+  background: var(--gold-metallic);
+  color: var(--bg-dark);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: 100px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.gold-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 40px rgba(230, 179, 83, 0.4);
+}
+
+/* Navbar */
+.nav-link {
+  font-family: var(--font-sans);
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  background: var(--gold-primary);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: var(--gold-primary);
+}
+
+.nav-btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: transparent;
+  color: var(--gold-primary);
+  border: 1px solid var(--gold-primary);
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.nav-btn:hover {
+  background: var(--gold-metallic);
+  color: var(--bg-dark);
+  border-color: transparent;
+}
+
+.mobile-nav-toggle {
+  display: none;
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  .desktop-nav {
+    display: none !important;
+  }
+  .mobile-nav-toggle {
+    display: block;
+  }
+  .huge-title {
+    font-size: clamp(3rem, 18vw, 8rem);
+  }
+  .pricing-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .creative-card {
+    padding: 8vw;
+  }
+}
+
